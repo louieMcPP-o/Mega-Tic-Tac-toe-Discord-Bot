@@ -52,8 +52,10 @@ while running:
             counter +=1
             if counter % 2 == 0:
                 col = blue
+                p.draw.circle(screen, col,((clickPos[0]//27)*squareSize + squareSize//2 , (clickPos[1]//27)*squareSize + squareSize//2), squareSize//2 ,width = 6)
             elif counter % 2 != 0:
                 col = red
-            p.draw.rect(screen, col,((clickPos[0]//27)*squareSize, (clickPos[1]//27)*squareSize ,27 ,27),width = 27)
+                p.draw.line(screen, col,((clickPos[0]//27 )*squareSize, (clickPos[1]//27 )*squareSize),((clickPos[0]//27 +1)*squareSize, (clickPos[1]//27 +1)*squareSize), width = 6)
+                p.draw.line(screen, col,((clickPos[0]//27 +1)*squareSize, (clickPos[1]//27 )*squareSize),((clickPos[0]//27)*squareSize, (clickPos[1]//27 +1)*squareSize), width = 6)
         screenSetup()
         p.display.flip()
